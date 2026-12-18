@@ -18,7 +18,9 @@ jobs:
           persist-credentials: false
       - uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: 26.5
+          xcode-version: 26.2
+      - name: Reset generated workspace state
+        run: rm -rf nodeseek.xcodeproj/project.xcworkspace/xcuserdata
       - name: Resolve locked Swift packages
         run: |
           xcodebuild -version
